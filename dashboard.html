@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Expense Tracker</title>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- External CSS -->
+<link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<div class="navbar">
+  <div class="logo">
+    <span>💼</span> Smart Budget Manager
+  </div>
+
+  <div class="nav-right">
+    <div class="user-box">
+      <div class="avatar">👤</div>
+      <div>
+       <div class="username" id="userName"></div>
+       <div class="status">Logged in</div>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="budget-header">
+    <h2>Budget Overview</h2>
+    <button class="set-budget-btn" onclick="openBudget()">Set Budget</button>
+  </div>
+
+  <div class="budget-cards">
+
+    <div id="warning">
+      ⚠ You have exceeded your budget!
+    </div>
+
+    <div class="card blue">
+      Total Budget
+      <div class="amount" id="totalBudget">₹0</div>
+    </div>
+
+    <div class="card orange">
+      Total Spent
+      <div class="amount" id="totalSpent">₹0</div>
+    </div>
+
+    <div class="card green">
+      Remaining
+      <div class="amount" id="remaining">₹0</div>
+    </div>
+
+  </div>
+
+  <div class="main">
+    <div class="form-box">
+      <h3>Add Expense</h3>
+      <input id="amount" type="number" placeholder="Amount">
+      <select id="category">
+        <option>Food</option>
+        <option>Travel</option>
+        <option>Shopping</option>
+        <option>Bills</option>
+        <option>Others</option>
+      </select>
+      <button id="add" onclick="addExpense()">Add</button>
+    </div>
+
+    <div class="chart-box">
+      <canvas id="chart"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeBudget()">x</span>
+    <h3>Set Budget</h3>
+    <input type="number" id="budgetInput">
+    <button onclick="saveBudget()" id="savebtn" >Save</button>
+  </div>
+</div>
+
+<!-- External JS -->
+<script src="script2.js"></script>
+
+</body>
+</html>
